@@ -1,0 +1,113 @@
+import type { Project } from "../types";
+
+import project1 from '@/assets/images/project1.png'
+import project2 from '@/assets/images/project2.png'
+import project3 from '@/assets/images/project3.png'
+
+export const projects: Project[] = [
+    {
+    id: 'beneficios-programas',
+    kind: 'empresa',
+    title: 'Beneficios por programas',
+    company: 'Universidad de Piura (UDEP)',
+    scope: 'Módulo completo',
+    summary:
+      'Módulo para definir los beneficios de cada programa. Se conecta con Cartas de postulantes, donde desarrollé [una funcionalidad: ¿cuál?].',
+    modules: ['[Qué hiciste 1]', '[Qué hiciste 2]', '[Qué hiciste 3]'],
+    tech: ['[Tecnología]', '[Tecnología]', '[Tecnología]'],
+    cover: project1,
+    images: [project1, project2, project3],
+  },
+  {
+    id: 'asignacion-beneficios',
+    kind: 'empresa',
+    title: 'Asignación de beneficios',
+    company: 'Universidad de Piura (UDEP)',
+    scope: 'Módulo completo',
+    summary: 'Módulo para asignar a cada postulante los beneficios que le corresponden. [Completa en una línea]',
+    modules: ['[Qué hiciste 1]', '[Qué hiciste 2]', '[Qué hiciste 3]'],
+    tech: ['[Tecnología]', '[Tecnología]', '[Tecnología]'],
+    cover: project2,
+    images: [project2, project3, project1],
+  },
+  {
+    id: 'empresa-3',
+    kind: 'empresa',
+    title: '[Otro módulo o proyecto]',
+    company: '[Empresa]',
+    scope: 'Funcionalidad',
+    summary: '[Resumen de 1 o 2 líneas]',
+    modules: ['[Qué hiciste 1]', '[Qué hiciste 2]'],
+    tech: ['[Tecnología]', '[Tecnología]', '[Tecnología]'],
+    cover: project3,
+    images: [project3, project1, project2],
+  },
+
+  // ----- Proyectos personales (vista previa + GitHub) -----
+  {
+    id: 'personal-1',
+    kind: 'personal',
+    title: 'Proyecto 2',
+    summary: '[Resumen corto del proyecto]',
+    modules: ['[Funcionalidad 1]', '[Funcionalidad 2]', '[Funcionalidad 3]'],
+    tech: ['[Tecnología]', '[Tecnología]', '[Tecnología]'],
+    cover: project2,
+    images: [project2, project3],
+    repo: 'https://github.com/[tu-usuario]/[repositorio]',
+  },
+  {
+    id: 'personal-2',
+    kind: 'personal',
+    title: 'Proyecto 3',
+    summary: '[Resumen corto del proyecto]',
+    modules: ['[Funcionalidad 1]', '[Funcionalidad 2]', '[Funcionalidad 3]'],
+    tech: ['[Tecnología]', '[Tecnología]', '[Tecnología]'],
+    cover: project3,
+    images: [project3, project1],
+    repo: 'https://github.com/[tu-usuario]/[repositorio]',
+  },
+  {
+    id: 'personal-3',
+    kind: 'personal',
+    title: '[Nombre del proyecto]',
+    summary: '[Resumen corto del proyecto]',
+    modules: ['[Funcionalidad 1]', '[Funcionalidad 2]', '[Funcionalidad 3]'],
+    tech: ['[Tecnología]', '[Tecnología]', '[Tecnología]'],
+    cover: project1,
+    images: [project1, project2],
+    repo: 'https://github.com/[tu-usuario]/[repositorio]',
+  },
+  {
+    id: 'personal-4',
+    kind: 'personal',
+    title: '[Nombre del proyecto]',
+    summary: '[Resumen corto del proyecto]',
+    modules: ['[Funcionalidad 1]', '[Funcionalidad 2]', '[Funcionalidad 3]'],
+    tech: ['[Tecnología]', '[Tecnología]', '[Tecnología]'],
+    cover: project2,
+    images: [project2, project3],
+    repo: 'https://github.com/[tu-usuario]/[repositorio]',
+  },
+  {
+    id: 'personal-5',
+    kind: 'personal',
+    title: '[Nombre del proyecto]',
+    summary: '[Resumen corto del proyecto]',
+    modules: ['[Funcionalidad 1]', '[Funcionalidad 2]', '[Funcionalidad 3]'],
+    tech: ['[Tecnología]', '[Tecnología]', '[Tecnología]'],
+    cover: project3,
+    images: [project3, project1],
+    repo: 'https://github.com/[tu-usuario]/[repositorio]',
+  },
+  {
+    id: 'personal-6',
+    kind: 'personal',
+    title: '[Nombre del proyecto]',
+    summary: '[Resumen corto del proyecto]',
+    modules: ['[Funcionalidad 1]', '[Funcionalidad 2]', '[Funcionalidad 3]'],
+    tech: ['[Tecnología]', '[Tecnología]', '[Tecnología]'],
+    cover: project1,
+    images: [project1, project2],
+    repo: 'https://github.com/[tu-usuario]/[repositorio]',
+  }
+]

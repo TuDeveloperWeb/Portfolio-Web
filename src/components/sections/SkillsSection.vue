@@ -1,245 +1,182 @@
 <script setup lang="ts">
-import {
-  mdiLanguageHtml5,
-  mdiLanguageCss3,
-  mdiLanguageJavascript,
-  mdiLanguagePhp,
-  mdiVuejs ,
-  mdiLaravel,
-  mdiNodejs,
-  mdiReact,
-  mdiDatabase,
-  mdiGit,
-  mdiLinux,
-  mdiLanguageTypescript,
-  mdiLanguagePython,
-  mdiAws,
-  mdiBootstrap,
-  mdiDocker,
-  mdiMicrosoftOffice,
-  mdiVuetify,
-  mdiGoogleAnalytics,
-  mdiSass 
-} from '@mdi/js'
-
-import SvgIcon from '@/components/SvgIcon.vue';
-
-import SQLServerSVG from '@/assets/images/icons/sqlserver-logo.svg?raw'
-import MySQLSVG from '@/assets/images/icons/mysql-logo2.svg?raw'
-import PostgresSQLServerSVG from '@/assets/images/icons/postgresql-logo.svg?raw'
-import ScrumSVG from '@/assets/images/icons/scrum-logo.svg?raw'
+import { Icon } from '@iconify/vue'
+import { computed, ref } from 'vue'
+import type { SkillCategory, SkillFilter } from '../../types'
+import { categories, skills } from '../../data/skills'
 
 
-const skills = [
-  {
-    name: 'HTML',
-    icon: mdiLanguageHtml5,
-    svg: ''
-  },
-  {
-    name: 'CSS',
-    icon: mdiLanguageCss3,
-    svg: ''
-  },
-  {
-    name: 'JavaScript',
-    icon: mdiLanguageJavascript,
-    svg: ''
-  },
-  {
-    name: 'PHP',
-    icon: mdiLanguagePhp,
-    svg: ''
-  },
-  {
-    name: 'Laravel',
-    icon: mdiLaravel,
-    svg: ''
-  },
-  {
-    name: 'Vue.js',
-    icon: mdiVuejs, 
-    svg: '',
-  },
-  {
-    name: 'Node.js',
-    icon: mdiNodejs,
-    svg: ''
-  },
-  {
-    name: 'React.js',
-    icon: mdiReact,
-    svg: ''
-  },
-  {
-    name: 'MySQL',
-    icon: mdiDatabase,
-    svg: MySQLSVG,
-  },
-  {
-    name: 'Git',
-    icon: mdiGit,
-    svg: ''
-  },
-  {
-    name: 'PostgreSQL',
-    icon: mdiDatabase, 
-    svg: PostgresSQLServerSVG,
-  },
-  {
-    name: 'TypeScript',
-    icon: mdiLanguageTypescript,
-    svg: ''
-  },
-  {
-    name: 'Scrum',
-    icon: mdiDatabase, 
-    svg: ScrumSVG,
-  },
-  {
-    name: 'SQL Server',
-    icon: mdiDatabase, 
-    svg: SQLServerSVG,
-  },
-  {
-    name: 'AWS',
-    icon: mdiAws,
-    svg: ''
-  },
-  {
-    name: 'Docker',
-    icon: mdiDocker, 
-    svg: '',
-  },
-  {
-    name: 'REST API',
-    icon: mdiDatabase, 
-    svg: '',
-  },
-  {
-    name: 'Bootstrap',
-    icon: mdiBootstrap,
-    svg: ''
-  },
-  {
-    name: 'Power BI',
-    icon: mdiGoogleAnalytics,
-    svg: ''
-  },
-  {
-    name: 'Python',
-    icon: mdiLanguagePython, 
-    svg: '',
-  },
-  {
-    name: 'Office',
-    icon: mdiMicrosoftOffice,
-    svg: ''
-  },
-  {
-    name: 'Vuetify',
-    icon: mdiVuetify,
-    svg: ''
-  },
-  {
-    name: 'Linux',
-    icon: mdiLinux, 
-    svg: '',
-  },
-   {
-    name: 'Sass',
-    icon: mdiSass,
-    svg: ''
-  },
-]
+const activeCategory = ref<SkillFilter>('Todo')
+
+const isVisible = (category: SkillCategory) =>
+  activeCategory.value === 'Todo' || activeCategory.value === category
+
+const shownCount = computed(
+  () => skills.filter((skill) => isVisible(skill.category)).length,
+)
+
 </script>
 
 <template>
-  <section class="skills" id="skills">
-    <h3 class="skills__title">Habilidades</h3>
-    <div class="skills__container">
-          <div class="skills__grid">
-            <div class="skills__card" v-for="(skill, index) in skills" :key="index">
-              <div class="skills__icon">
-              <SvgIcon v-if="skill.svg" :svg="skill.svg" />
-                <svg v-else viewBox="0 0 24 24">
-                  <path :d="skill.icon" />
-                </svg>
-              </div>
-              <p class="skills__name">{{ skill.name }}</p>
+    <section id="habilidades" class="skills">
+        <div class="skills__container">
+            <header class="skills__header">
+                <span class="skills__eyebrow">Habilidades</span>
+                <h2 class="skills__title">Mi stack técnico</h2>
+                <p class="skills__count" aria-live="polite">
+                    Mostrando {{ shownCount }} de {{ skills.length }}
+                </p>
+            </header>
+
+            <div class="skills__filters" role="group" aria-label="Filtrar habilidades por categoría">
+                <button v-for="category in categories" :key="category" class="skills__filter"
+                    :class="{ 'skills__filter--active': category === activeCategory }" type="button"
+                    :aria-pressed="category === activeCategory" @click="activeCategory = category">
+                    {{ category }}
+                </button>
             </div>
-          </div>
-    </div>
-    
-  </section>
+
+            <ul class="skills__grid">
+                <li v-for="skill in skills" :key="skill.name" class="skills__card"
+                    :class="{ 'skills__card--dimmed': !isVisible(skill.category) }">
+                    <span class="skills__icon">
+                        <Icon :icon="skill.icon" width="28" height="28" aria-hidden="true" />
+                    </span>
+                    <span class="skills__name">{{ skill.name }}</span>
+                    <span class="skills__category">{{ skill.category }}</span>
+                </li>
+            </ul>
+        </div>
+    </section>
 </template>
 
 <style lang="scss" scoped>
 .skills {
-  width: 90%;
-  margin: 0 auto;
+  padding: 6rem 1.5rem;
+  background: var(--color-bg-alt);
+  color: var(--color-text);
 
-  &__title {
-    @include section-title;
-
-  }
-    &__container {
-        display: flex;
-        width: 100%;
-        align-items: center;
-        justify-content: center;
-    }
-
- &__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 20px 30px;
-    width: 100%;
-    max-width: 1200px; // Ajusta este valor según el ancho máximo deseado
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
   }
 
-  &__card {
-    background-color: #140B1B;
-    border: 2px solid #3f266b; // púrpura
-    border-radius: 12px;
-    width: 150px;
-    height: 150px;
+  &__header {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 0.75rem;
+    text-align: center;
+  }
+
+  &__eyebrow {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    letter-spacing: -0.02em;
+    color: var(--color-heading);
+  }
+
+  &__count {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    gap: 0.6rem;
+  }
+
+  &__filter {
+    min-height: 44px;
+    padding: 0 1.4rem;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+
+    &:hover { border-color: var(--color-accent); }
+
+    &--active {
+      color: var(--color-bg);
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.4rem 0.75rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    transition: transform 0.2s, background 0.2s, opacity 0.25s, border-color 0.25s;
 
     &:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
-      cursor: pointer;
+      transform: translateY(-4px);
+      background: var(--color-surface-2);
+    }
+
+    &--dimmed {
+      opacity: 0.28;
+      border-color: rgba(75, 63, 160, 0.3);
     }
   }
 
   &__icon {
-    margin-bottom: 10px;
-    padding-top: 30px;
-
-
-    svg {
-      width: 60px;
-      height: 60px;
-      fill: #c084fc; // púrpura suave
-      transition: fill 0.3s ease;
-
-      .skills__card:hover & {
-        fill: #a855f7;
-        cursor: pointer;
-      }
-    }
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    color: #c9bbff;
+    background: rgba(139, 108, 255, 0.18);
+    border-radius: 12px;
   }
 
   &__name {
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 600;
-    color: #e0e0e0;
-    text-align: center;
   }
+
+  &__category {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__tab,
+  .about__button,
+  .skills__card,
+  .skills__filter { transition: none; }
 }
 </style>

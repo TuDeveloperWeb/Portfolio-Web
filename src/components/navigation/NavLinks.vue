@@ -1,117 +1,189 @@
 <script setup lang="ts">
-const scrollTo = (sectionId: string) => {
-  const section = document.getElementById(sectionId)
-  if (section) {
-    section.scrollIntoView({ 
-      behavior: 'smooth',
-      block: 'start' // Alinea la sección en la parte superior
-    })
-    history.pushState(null, '', `#${sectionId}`)
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+
+const links = [
+  { id: 'inicio', label: 'Inicio' },
+  { id: 'resumen', label: 'Resumen' },
+  { id: 'habilidades', label: 'Habilidades' },
+  { id: 'experiencia', label: 'Experiencia' },
+  { id: 'portafolio', label: 'Portafolio' },
+  { id: 'contacto', label: 'Contacto' },
+]
+
+const active = ref('inicio')
+const scrolled = ref(false)
+let observer: IntersectionObserver | null = null
+
+const scrollTo = (id: string) => {
+  if (id === 'inicio') {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    history.pushState(null, '', window.location.pathname)
+    return
   }
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  history.pushState(null, '', `#${id}`)
 }
 
-const scrollToTop = () => {
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  })
-  history.pushState(null, '', window.location.pathname) // Elimina el hash
+const onScroll = () => {
+  scrolled.value = window.scrollY > 20
 }
+
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+
+  // Marca como activo el link de la sección que está en el centro de la pantalla
+  observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) active.value = e.target.id
+      })
+    },
+    { rootMargin: '-50% 0px -50% 0px' },
+  )
+  links.forEach((l) => {
+    const el = document.getElementById(l.id)
+    if (el) observer!.observe(el)
+  })
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  observer?.disconnect()
+})
 </script>
 
 <template>
-  <nav class="navigation">
-    <a href="#" @click.prevent="scrollToTop" class="nav-link">Home</a>
-    <a href="#resume" @click.prevent="() => scrollTo('resume')" class="nav-link">Resumen</a>
-    <a href="#portfolio" @click.prevent="() => scrollTo('portfolio')" class="nav-link">Portafolio</a>
-    <a href="#contact" @click.prevent="() => scrollTo('contact')" class="nav-link">Contacto</a>
-  </nav>
+  <header class="navigation" :class="{ 'navigation--scrolled': scrolled }">
+    <div class="navigation__inner">
+      <a href="#inicio" class="brand" @click.prevent="scrollTo('inicio')">
+        <span class="brand__logo">OA</span>
+        <span class="brand__name">Oscar Añamaco</span>
+      </a>
+
+      <nav class="navigation__links" aria-label="Principal">
+        <a
+          v-for="link in links"
+          :key="link.id"
+          :href="`#${link.id}`"
+          class="nav-link"
+          :class="{ 'nav-link--active': active === link.id }"
+          @click.prevent="scrollTo(link.id)"
+        >
+          {{ link.label }}
+        </a>
+      </nav>
+    </div>
+  </header>
 </template>
 
-  
 <style scoped lang="scss">
-
-  $nav-bg: #0E0A1D;
-  $nav-text: #f3f4f6;
-  $nav-accent: #ffc632;
-  $nav-height: 4rem;
-
-
 .navigation {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 5rem; 
-  background-color: $nav-bg; 
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 4 2rem;
   z-index: 50;
-  border-bottom: 1px solid #374151;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+
+  &--scrolled {
+    background: rgba(10, 10, 16, 0.75);
+    backdrop-filter: blur(12px);
+    border-bottom-color: rgba(75, 63, 160, 0.35);
+  }
+
+  &__inner {
+    max-width: 1100px;
+    height: 5rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+
+  &__logo {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--color-violet, #8b6cff);
+    color: #0a0a10;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  &__name {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+  }
 }
 
 .nav-link {
-  margin: 0 1.25rem;
-  color: $nav-text; /* Gris claro */
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
-  letter-spacing: 0.5px;
-  padding: 0.5rem 0;
   position: relative;
-  transition: all 0.3s ease;
-  
-  &:hover {
-    color: $nav-accent;
-    
-    &::after {
-      width: 100%;
-      background-color: $nav-accent;
-    }
+  padding: 0.4rem 0;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--color-muted, #b9b3dd);
+  text-decoration: none;
+  transition: color 0.25s;
+
+  &:hover,
+  &--active {
+    color: #fff;
   }
-  
-  &::after {
+
+  &--active::after {
     content: '';
     position: absolute;
-    bottom: 0;
     left: 0;
-    width: 0;
-    height: 3px;
-    background-color: transparent;
-    transition: all 0.3s ease;
-  }
-  
-  &:active {
-    color: $nav-accent;
-    transform: translateY(1px);
-  }
-}
-
-/* Estilo para el link activo (cuando la sección está visible) */
-.nav-link.router-link-active,
-.nav-link:focus {
-  color: $nav-accent;
-  
-  &::after {
+    bottom: 0;
     width: 100%;
-    background-color: $nav-accent;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-accent, #22d3ee);
   }
 }
 
-/* Responsive para móviles */
 @media (max-width: 768px) {
-  .navigation {
-    justify-content: center;
+  .navigation__inner {
+    height: 4rem;
     padding: 0 1rem;
-    height: 3.5rem;
   }
-  
+
+  .brand__name {
+    display: none;
+  }
+
+  .navigation__links {
+    gap: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
   .nav-link {
-    margin: 0 0.75rem;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
   }
 }
 </style>
