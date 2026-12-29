@@ -57,7 +57,7 @@ const activeTab = computed(
 <style scoped lang="scss">
 /* ---------- Sobre mí ---------- */
 .about {
-    padding: 6rem 1.5rem;
+    padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 1.5rem);
     background: var(--color-bg);
     color: var(--color-text);
 
@@ -66,7 +66,7 @@ const activeTab = computed(
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 3rem;
+        gap: clamp(2rem, 4vw, 3rem);
         max-width: 1120px;
         margin: 0 auto;
     }
@@ -99,7 +99,7 @@ const activeTab = computed(
     &__subtitle {
         margin: 0;
         font-family: var(--font-heading);
-        font-size: 1.25rem;
+        font-size: clamp(1rem, 2.5vw, 1.25rem);
         color: var(--color-muted);
     }
 
@@ -107,7 +107,7 @@ const activeTab = computed(
         display: flex;
         flex-direction: column;
         gap: 1rem;
-        padding: 1.5rem;
+        padding: clamp(1rem, 3vw, 1.5rem);
         background: var(--color-surface);
         border: 1px solid var(--color-border);
         border-radius: 20px;
@@ -146,7 +146,7 @@ const activeTab = computed(
     &__text {
         margin: 0;
         min-height: 7rem;
-        font-size: 1.05rem;
+        font-size: clamp(0.95rem, 2vw, 1.05rem);
         line-height: 1.65;
         white-space: pre-line;
     }
@@ -199,5 +199,81 @@ const activeTab = computed(
         object-fit: cover;
         border-radius: 50%;
     }
+}
+
+/* ---------- Tablet: foto arriba, texto abajo ---------- */
+@media (max-width: 983px) {
+    .about {
+        &__container {
+            flex-direction: column-reverse;
+            flex-wrap: nowrap;
+        }
+
+        &__info {
+            flex: none;
+            width: 100%;
+            max-width: 640px;
+            text-align: center;
+        }
+
+        &__text {
+            text-align: left;
+        }
+
+        &__tabs,
+        &__actions {
+            justify-content: center;
+        }
+
+        &__photo {
+            width: clamp(200px, 40vw, 300px);
+        }
+    }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 576px) {
+    .about {
+        &__tab {
+            flex: 1;
+            padding: 0 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        &__text {
+            min-height: 0;
+        }
+
+        &__actions {
+            flex-direction: column;
+        }
+
+        &__button {
+            justify-content: center;
+        }
+
+        &__photo-wrap {
+            padding: 0.5rem;
+            box-shadow: 0 0 0 6px rgba(139, 108, 255, 0.12);
+        }
+
+        &__info {
+            flex: 1 1 520px;
+            max-width: 620px; // deja más espacio entre el texto y la foto
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        &__photo {
+            display: block;
+            width: min(340px, 70vw);
+            height: auto; // evita que se vea ovalada
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        }
 }
 </style>

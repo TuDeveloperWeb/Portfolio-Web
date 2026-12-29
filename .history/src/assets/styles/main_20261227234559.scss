@@ -1,0 +1,89 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap");
+
+/* ---------- Variables ---------- */
+:root {
+  color-scheme: dark;
+
+  --color-bg: #0a0912;
+  --color-bg-alt: #15112b;
+  --color-surface: #13111f;
+  --color-surface-2: #1a172b;
+  --color-border: #332c63;
+  --color-violet: #8b6cff;
+  --color-accent: #22d3ee;
+  --color-heading: #dcd6ff;
+  --color-text: #f4f2ff;
+  --color-muted: #b9b3dd;
+
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Poppins", sans-serif;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ---------- Secciones violetas ---------- */
+#habilidades,
+#portafolio {
+  --color-bg: #15112b;
+  --color-bg-alt: #15112b;
+  --color-surface: #1f1a3d;
+  --color-surface-2: #29234d;
+  --color-border: #463b85;
+}
+
+/* ---------- Fondo y separador de cada sección ---------- */
+#resumen,
+#habilidades,
+#experiencia,
+#portafolio,
+#contacto {
+  background-color: var(--color-bg);
+  border-top: 1px solid rgba(139, 108, 255, 0.25);
+}
+
+/* ---------- Brillos ---------- */
+#resumen,
+#habilidades,
+#experiencia,
+#portafolio,
+#contacto {
+  background-color: var(--color-bg);
+  border-top: 1px solid rgba(139, 108, 255, 0.12);
+}
+
+/* ---------- Brillos muy suaves ---------- */
+#resumen {
+  background-image: radial-gradient(ellipse at 85% 40%, rgba(139, 108, 255, 0.07), transparent 55%);
+}
+
+#habilidades {
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(139, 108, 255, 0.07), transparent 60%);
+}
+
+#experiencia {
+  background-image: radial-gradient(ellipse at 10% 30%, rgba(139, 108, 255, 0.07), transparent 55%);
+}
+
+#portafolio {
+  background-image: radial-gradient(ellipse at 90% 10%, rgba(139, 108, 255, 0.07), transparent 50%);
+}
+
+#contacto {
+  background-image: radial-gradient(ellipse at 50% 100%, rgba(139, 108, 255, 0.1), transparent 60%);
+}

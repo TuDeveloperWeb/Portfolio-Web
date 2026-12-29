@@ -16,11 +16,11 @@ export const skills: Skill[] = [
   { name: "JavaScript", category: "Frontend", icon: "devicon-plain:javascript"},
   { name: "TypeScript", category: "Frontend", icon: "devicon-plain:typescript"},
   { name: "Vue.js", category: "Frontend", icon: "devicon-plain:vuejs" },
-  { name: "React.js", category: "Frontend", icon: "devicon-plain:react" },
+  { name: "React.js", category: "Frontend", icon: "simple-icons:react" },
   { name: "Angular", category: "Frontend", icon: "devicon-plain:angular" },
   { name: "Vuetify", category: "Frontend", icon: "devicon-plain:vuetify" },
   { name: "Bootstrap", category: "Frontend", icon: "devicon-plain:bootstrap" },
-  { name: "Sass", category: "Frontend", icon: "devicon-plain:sass" },
+  { name: "Sass", category: "Frontend", icon: "simple-icons:sass" },
 
   // Backend
   { name: "PHP", category: "Backend", icon: "devicon-plain:php" },
@@ -33,10 +33,10 @@ export const skills: Skill[] = [
 
   // Datos
   { name: "MySQL", category: "Datos", icon: "devicon-plain:mysql" },
-  { name: "MariaDB", category: "Datos", icon: "devicon-plain:mariadb" },
+  { name: "MariaDB", category: "Datos", icon: "simple-icons:mariadb" },
   { name: "PostgreSQL", category: "Datos", icon: "devicon-plain:postgresql" },
   { name: "SQL Server",category: "Datos",icon: "devicon-plain:microsoftsqlserver"},
-  { name: "Oracle", category: "Datos", icon: "devicon-plain:oracle" },
+  { name: "Oracle", category: "Datos", icon: "simple-icons:oracle" },
   { name: "Power BI", category: "Datos", icon: "mdi:chart-bar" },
 
   // Herramientas

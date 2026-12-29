@@ -36,6 +36,7 @@ export interface Project {
   title: string;
   /** Nombre de la empresa (solo proyectos de empresa) */
   company?: string;
+  shortSummary :string;
   /** Texto corto que se ve en el reverso de la tarjeta */
   summary: string;
   /** Alcance de mi participación (empresa): 'Módulo completo' o 'Funcionalidad' */
@@ -49,6 +50,7 @@ export interface Project {
   images: string[];
   /** Repositorio de GitHub (solo proyectos personales) */
   repo?: string;
+  captions? : string[];
 }
 
 export interface ProjectTabs {

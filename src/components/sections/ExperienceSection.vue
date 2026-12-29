@@ -31,7 +31,7 @@ const onDialogClick = (event: MouseEvent) => {
 </script>
 
 <template>
-  <section id="experiencia" class="experience">
+  <section id="experience" class="experience">
     <div class="experience__container">
       <header class="experience__header">
         <span class="experience__eyebrow">Experiencia</span>
@@ -40,23 +40,13 @@ const onDialogClick = (event: MouseEvent) => {
       </header>
 
       <ol class="experience__list">
-        <li
-          v-for="job in jobs"
-          :key="job.id"
-          class="experience__item"
-          :class="{ 'experience__item--open': openId === job.id }"
-        >
+        <li v-for="job in jobs" :key="job.id" class="experience__item"
+          :class="{ 'experience__item--open': openId === job.id }">
           <span class="experience__dot" aria-hidden="true" />
 
           <div class="experience__card">
-            <button
-              :id="`job-${job.id}`"
-              class="experience__toggle"
-              type="button"
-              :aria-expanded="openId === job.id"
-              :aria-controls="`job-panel-${job.id}`"
-              @click="toggle(job.id)"
-            >
+            <button :id="`job-${job.id}`" class="experience__toggle" type="button" :aria-expanded="openId === job.id"
+              :aria-controls="`job-panel-${job.id}`" @click="toggle(job.id)">
               <span class="experience__top">
                 <span class="experience__company">{{ job.company }}</span>
                 <span class="experience__period">{{ job.period }}</span>
@@ -64,13 +54,8 @@ const onDialogClick = (event: MouseEvent) => {
               <span class="experience__role">{{ job.role }}</span>
             </button>
 
-            <div
-              v-if="openId === job.id"
-              :id="`job-panel-${job.id}`"
-              class="experience__body"
-              role="region"
-              :aria-labelledby="`job-${job.id}`"
-            >
+            <div v-if="openId === job.id" :id="`job-panel-${job.id}`" class="experience__body" role="region"
+              :aria-labelledby="`job-${job.id}`">
               <ul class="experience__duties">
                 <li v-for="duty in job.duties" :key="duty">{{ duty }}</li>
               </ul>
@@ -82,14 +67,9 @@ const onDialogClick = (event: MouseEvent) => {
                   </li>
                 </ul>
 
-                <button
-                  v-if="job.certificate"
-                  class="experience__cert"
-                  type="button"
-                  @click="openCertificate(job)"
-                >
+                <button v-if="job.certificate" class="experience__cert" type="button" @click="openCertificate(job)">
                   <Icon icon="mdi:eye-outline" width="20" height="20" aria-hidden="true" />
-                  Ver certificado
+                  Ver constancia de trabajo
                 </button>
               </div>
             </div>
@@ -99,15 +79,11 @@ const onDialogClick = (event: MouseEvent) => {
     </div>
 
     <!-- Vista previa del certificado de trabajo -->
-    <dialog
-      ref="dialogRef"
-      class="experience__dialog"
-      aria-label="Vista previa del certificado de trabajo"
-      @click="onDialogClick"
-    >
+    <dialog ref="dialogRef" class="experience__dialog" aria-label="Vista previa del certificado de trabajo"
+      @click="onDialogClick">
       <div v-if="current && current.certificate" class="experience__viewer">
         <div class="experience__viewer-bar">
-          <span class="experience__viewer-title">Certificado · {{ current.company }}</span>
+          <span class="experience__viewer-title">Constancia de trabajo · {{ current.company }}</span>
           <div class="experience__viewer-actions">
             <a class="experience__viewer-link" :href="current.certificate" download>Descargar</a>
             <button class="experience__viewer-close" type="button" @click="closeCertificate">
@@ -116,33 +92,27 @@ const onDialogClick = (event: MouseEvent) => {
           </div>
         </div>
 
-        <iframe
-          v-if="isPdf"
-          class="experience__viewer-frame"
-          :src="current.certificate"
-          :title="`Certificado de trabajo de ${current.company}`"
-        />
-        <img
-          v-else
-          class="experience__viewer-image"
-          :src="current.certificate"
-          :alt="`Certificado de trabajo de ${current.company}`"
-        />
+        <iframe v-if="isPdf" class="experience__viewer-frame" :src="`${current.certificate}#view=FitH`"
+          :title="`Certificado de trabajo de ${current.company}`" />
+        <img v-else class="experience__viewer-image" :src="current.certificate"
+          :alt="`Certificado de trabajo de ${current.company}`" />
       </div>
     </dialog>
   </section>
 </template>
 
+
 <style scoped lang="scss">
 .experience {
-  padding: 6rem 1.5rem;
+  padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 1.5rem);
+  scroll-margin-top: 4rem;
   background: var(--color-bg);
   color: var(--color-text);
 
   &__container {
     display: flex;
     flex-direction: column;
-    gap: 2.5rem;
+    gap: clamp(1.75rem, 4vw, 2.5rem);
     max-width: 900px;
     margin: 0 auto;
   }
@@ -231,7 +201,9 @@ const onDialogClick = (event: MouseEvent) => {
     border-radius: 16px;
     transition: background 0.2s, border-color 0.2s;
 
-    &:hover { background: var(--color-surface-2); }
+    &:hover {
+      background: var(--color-surface-2);
+    }
 
     .experience__item--open & {
       background: var(--color-surface-2);
@@ -265,7 +237,7 @@ const onDialogClick = (event: MouseEvent) => {
 
   &__company {
     font-family: var(--font-heading);
-    font-size: 1.4rem;
+    font-size: clamp(1.15rem, 3vw, 1.4rem);
     font-weight: 700;
   }
 
@@ -314,7 +286,7 @@ const onDialogClick = (event: MouseEvent) => {
 
   &__chip {
     padding: 0.4rem 0.9rem;
-    font-size: 0.875rem;
+    font-size: clamp(0.8rem, 2vw, 0.875rem);
     color: #d9cfff;
     background: rgba(139, 108, 255, 0.18);
     border-radius: 999px;
@@ -353,7 +325,9 @@ const onDialogClick = (event: MouseEvent) => {
     border-radius: 20px;
     overflow: hidden;
 
-    &::backdrop { background: rgba(5, 5, 10, 0.86); }
+    &::backdrop {
+      background: rgba(5, 5, 10, 0.86);
+    }
   }
 
   &__viewer {
@@ -399,7 +373,9 @@ const onDialogClick = (event: MouseEvent) => {
     border-radius: 10px;
     cursor: pointer;
 
-    &:hover { border-color: var(--color-accent); }
+    &:hover {
+      border-color: var(--color-accent);
+    }
   }
 
   &__viewer-frame {
@@ -418,9 +394,93 @@ const onDialogClick = (event: MouseEvent) => {
   }
 }
 
+/* ---------- Celular ---------- */
+@media (max-width: 576px) {
+  .experience {
+    &__item {
+      gap: 0.75rem;
+    }
+
+    &__list::before {
+      left: 5px;
+    }
+
+    &__dot {
+      flex-basis: 12px;
+      width: 12px;
+      height: 12px;
+      margin-top: 1.5rem;
+      border-width: 2px;
+    }
+
+    &__toggle {
+      padding: 1rem;
+    }
+
+    &__top {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    &__body {
+      padding: 0 1rem 1.25rem;
+    }
+
+    &__duties {
+      padding-left: 1rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    &__footer {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__cert {
+      justify-content: center;
+    }
+
+    &__dialog {
+      width: 94vw;
+      height: auto; // se ajusta al contenido
+      max-height: 90dvh;
+      border-radius: 14px;
+    }
+
+    &__viewer { height: auto; }
+
+    &__viewer-frame,
+    &__viewer-image {
+      flex: none;
+      height: auto;
+      aspect-ratio: 210 / 297; // proporción de una hoja A4
+      max-height: 65dvh;
+    }
+
+    &__viewer-bar {
+      padding: 0.75rem;
+    }
+
+    &__viewer-title,
+    &__viewer-actions {
+      width: 100%;
+    }
+
+    &__viewer-link,
+    &__viewer-close {
+      flex: 1;
+      justify-content: center;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+
   .experience__dot,
   .experience__card,
-  .experience__cert { transition: none; }
+  .experience__cert {
+    transition: none;
+  }
 }
 </style>
