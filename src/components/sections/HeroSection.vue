@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { ISourceOptions } from '@tsparticles/engine'
-import { usePreferredReducedMotion } from '@vueuse/core'
 import { useTypewriter } from '../../composables/useTypewriter'
 
-const reduce = usePreferredReducedMotion()
 
 const { text } = useTypewriter([
   'Data Base Administrator',
